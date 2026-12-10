@@ -1,0 +1,5 @@
+nom = "sf-bac"
+prive = false
+test = "python3 -m unittest discover -s tests"
+protege = ["tests/**"]
+base = "main"
