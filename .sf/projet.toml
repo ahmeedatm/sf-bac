@@ -19,3 +19,6 @@ pause_secondes = 1
 # Le retour redéploie le dernier SHA sain : la SF a posé le clone dessus et `$SF_SHA` le nomme.
 [retour]
 commande = "sh deploy.sh"
+
+[ci]
+aucune = true
