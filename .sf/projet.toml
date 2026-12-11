@@ -3,3 +3,19 @@ prive = false
 test = "python3 -m unittest discover -s tests"
 protege = ["tests/**"]
 base = "main"
+
+# Pas de `[ci]` : la fusion automatique est coupée, la SF s'arrête à la PR ouverte. Pour la tester, la fiche du dépôt
+# prend `[ci]` + `aucune = true` (le bac n'a pas de CI) ; `scripts/bac-deploiement-casse.sh` le fait sur sa copie locale.
+
+# `sh deploy.sh` met la version `$SF_SHA` en ligne sur le port 8099.
+[deploiement]
+commande = "sh deploy.sh"
+
+[sante]
+commande = "curl -fsS --max-time 5 http://localhost:8099/sante"
+essais = 3
+pause_secondes = 1
+
+# Le retour redéploie le dernier SHA sain : la SF a posé le clone dessus et `$SF_SHA` le nomme.
+[retour]
+commande = "sh deploy.sh"
